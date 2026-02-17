@@ -2,7 +2,6 @@
 
 namespace EmplifySoftware\StatamicGoogleReviews;
 
-use App\Listeners\PreventDeletingMounts;
 use EmplifySoftware\StatamicGoogleReviews\Http\Controllers\GoogleReviewsUtilityController;
 use EmplifySoftware\StatamicGoogleReviews\Listeners\GoogleReviewPlacesUpdates;
 use Statamic\Events\TermDeleted;
@@ -12,9 +11,7 @@ use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
-    protected $routes = [
-        'actions' => __DIR__.'/../routes/actions.php',
-    ];
+    protected $publishAfterInstall = false;
 
     protected $listen = [
         TermSaved::class => [
@@ -25,9 +22,16 @@ class ServiceProvider extends AddonServiceProvider
         ]
     ];
 
+    protected $vite = [
+        'input' => [
+            'resources/js/cp.js',
+        ],
+        'publicDirectory' => 'resources/dist',
+    ];
+
     public function bootAddon(): void
     {
-        $this->addSettingsTab();
+        $this->registerUtility();
         $this->registerCommands();
 
         // config for statamic-google-reviews
@@ -63,14 +67,17 @@ class ServiceProvider extends AddonServiceProvider
         ]);
     }
 
-    private function addSettingsTab(): void
+    private function registerUtility(): void
     {
         Utility::extend(function () {
             Utility::register('google-reviews')
                 ->title('Google Reviews')
                 ->action([GoogleReviewsUtilityController::class, 'utility'])
+                ->routes(function ($router) {
+                    $router->post('/update', [GoogleReviewsUtilityController::class, 'update'])->name('update');
+                })
                 ->description('Manage reviews from Google Places')
-                ->icon('users');
+                ->icon('favorite-stars');
         });
     }
 }

@@ -1,13 +1,16 @@
 <?php
 
 namespace EmplifySoftware\StatamicGoogleReviews\Http\Controllers;
-use App\Http\Controllers\Controller;
 use EmplifySoftware\StatamicGoogleReviews\Helpers\GoogleReviewsHelper;
+use Exception;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Artisan;
+use Inertia\Inertia;
 use Statamic\Facades\YAML;
+use Statamic\Http\Controllers\CP\CpController;
 
-class GoogleReviewsUtilityController extends Controller
+class GoogleReviewsUtilityController extends CpController
 {
     /**
      * Display the Google Reviews utility.
@@ -20,7 +23,7 @@ class GoogleReviewsUtilityController extends Controller
         $error = $status['error'] ?? null;
         $locale = GoogleReviewsHelper::getLocale();
 
-        return view('statamic-google-reviews::google-reviews-utility', [
+        return Inertia::render('google-reviews::Utility', [
             'lastUpdate' => $lastUpdate,
             'places' => $places,
             'error' => $error,
@@ -32,15 +35,15 @@ class GoogleReviewsUtilityController extends Controller
     /**
      * Crawls the latest Google Reviews.
      */
-    public function update(): JsonResponse
+    public function update(): RedirectResponse
     {
-        $exitCode = Artisan::call('emplify-software:google-reviews:crawl');
-        $success = $exitCode === 0;
-
-        return response()
-            ->json([
-                'status' => $success ? 'success' : 'error',
-            ], $success ? 200 : 500);
+        try {
+            Artisan::call('emplify-software:google-reviews:crawl');
+        }
+        catch (Exception $e) {}
+        finally {
+            return response()->redirectTo(cp_route('utilities.google-reviews'));
+        }
     }
 
     /*

@@ -1,7 +1,6 @@
 # Statamic Google Reviews
 
-[![Statamic v4](https://img.shields.io/badge/Statamic-4.0-FF269E?style=for-the-badge&link=https://statamic.com)](https://statamic.com)
-[![Statamic v5](https://img.shields.io/badge/Statamic-5.0-FF269E?style=for-the-badge&link=https://statamic.com)](https://statamic.com)
+[![Statamic v6](https://img.shields.io/badge/Statamic-6.0-FF269E?style=for-the-badge&link=https://statamic.com)](https://statamic.com)
 
 Display Google Reviews on your Statamic site using the Google Places API.
 
@@ -177,7 +176,7 @@ Additionally, you can see a list of all registered places.
 If a place ID is incorrect or if the reviews could not be fetched for some other reason, an error message will be displayed for the place.
 You can also see how many reviews are locally stored for each place and how many reviews are actually available on Google (see [Known Issues](#-known-issues)).
 
-<img src="resources/img/cp-screenshot.jpg">
+<img src="resources/img/cp-screenshot.png">
 
 ## ⚠️ Known Issues
 
