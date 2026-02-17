@@ -12,6 +12,8 @@ use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    protected $publishAfterInstall = false;
+
     protected $listen = [
         TermSaved::class => [
             GoogleReviewPlacesUpdates::class,
