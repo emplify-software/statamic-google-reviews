@@ -4,7 +4,6 @@ namespace EmplifySoftware\StatamicGoogleReviews\Console\Commands;
 use EmplifySoftware\StatamicGoogleReviews\Helpers\GoogleReviewsHelper;
 use Exception;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Http;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Taxonomy;
