@@ -2,7 +2,6 @@
 
 namespace EmplifySoftware\StatamicGoogleReviews;
 
-use App\Listeners\PreventDeletingMounts;
 use EmplifySoftware\StatamicGoogleReviews\Http\Controllers\GoogleReviewsUtilityController;
 use EmplifySoftware\StatamicGoogleReviews\Listeners\GoogleReviewPlacesUpdates;
 use Statamic\Events\TermDeleted;
